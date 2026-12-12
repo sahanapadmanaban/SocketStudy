@@ -1,6 +1,4 @@
 # Ex.No:1a  			Study of Socket Programming
-## register no: 212225040355
-## name: SAHANA P
 
 ## Aim: 
 To perform a study on Socket Programming
@@ -54,50 +52,24 @@ Socket programming finds applications in various domains, including web developm
 3.	File Transfer Protocol: Protocols like FTP (File Transfer Protocol) utilize socket programming for transferring files between a client and a server.
 4.	Networked Games: Online multiplayer games rely on socket programming to facilitate communication between game clients and servers.
 5.	RPC mechanisms: which allow processes to execute code on a remote server, often use socket programming for communication.
-## ALGORITHM
-```
-Server side 
-# Import socket module 
-import socket             
 
-# Create a socket object 
-s = socket.socket()         
-
-# Define the port on which you want to connect 
-port = 12345                
-
-# connect to the server on local computer 
-s.connect(('127.0.0.1', port)) 
-
-# receive data from the server and decoding to get the string.
-print (s.recv(1024).decode())
-# close the connection 
-s.close()
-```
-
-```
-import socket             
-# next create a socket object 
-s = socket.socket()         
-print ("Socket successfully created")
-port = 12345                
-s.bind(('', port))         
-print ("socket binded to %s" %(port)) 
-s.listen(5)     
-print ("socket is listening")            
-while True: 
-  c, addr = s.accept()     
-  print ('Got connection from', addr )
-  c.send('Thank you for connecting'.encode()) 
-  # Close the connection with the client 
-c.close()
-```
-## OUTPUT
-## server side
-<img width="1109" height="285" alt="image" src="https://github.com/user-attachments/assets/a43c4a47-d859-4158-b26f-c97f1c8e2241" />
-
-## client side
-<img width="954" height="267" alt="image" src="https://github.com/user-attachments/assets/a5862b25-a673-4de2-a1d0-ac69af631296" />
+## Functions used
+|Function / Method	|Explanation	|Used in|
+|-------------------|---------------|-------|
+|socket.socket()	|Creates a new socket. It acts as an endpoint that allows two programs to communicate over a network.	|Both|
+|bind()|	Assigns an IP address and port number to the server socket so clients can connect to it.	|Server|
+|listen(5)	|Puts the server into listening mode and allows it to wait for incoming client connections. The value 5 specifies the connection backlog.|	Server|
+|accept()|	Waits for a client to connect. Once connected, it returns a new socket for communication and the client's address.	|Server|
+|connect()|	Establishes a connection between the client and the server using the server's IP address and port number.	|Client|
+|send()	|Sends data through an established socket connection. The data must be in bytes format.|	Both|
+|recv(1024)	|Receives data from the connected socket. Here, 1024 is the maximum number of bytes to receive in one call.	|Both|
+|getsockname()|	Returns the local IP address and port number of the socket. In your client code, it displays the client's own address.	|Client|
+|close()	|Closes the socket connection and releases the resources used by the socket.	|Both|
+|datetime.now()	|Gets the current date and time from the computer.|
+|strftime()	|Converts the date and time into a formatted string. For example, %d/%m/%Y %H:%M:%S displays day/month/year and time.|
+|encode()	|Converts a string into bytes so it can be sent through a socket.|
+|decode()	|Converts received bytes back into a readable string.|
+|print()|	Displays information or output on the screen.|
 
 ## Result:
 Thus the study of Socket Programming Completed Successfully
